@@ -288,6 +288,17 @@ document.getElementById("copybtn").addEventListener("click", async ()=>{
 });
 
 loadDraft();
+// Link personalizado: ?nome=Eudes abre com "Oi, Eudes!" e o nome preenchido
+try{
+  const nomeLink = (new URLSearchParams(location.search).get("nome")||"").trim().slice(0,40);
+  if(nomeLink){
+    const h1 = document.querySelector(".intro h1");
+    h1.textContent = "Oi, " + nomeLink + "! " + h1.textContent;
+    const n = document.getElementById("nome");
+    if(!n.value) n.value = nomeLink;
+    document.title = document.title + " · " + nomeLink;
+  }
+}catch(e){}
 show(0);
 </script>
 </body>
