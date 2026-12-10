@@ -26,7 +26,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Instrume
 /* topo + barra de render */
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
 .logo{font:800 22px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
-.logo span{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--amber);margin-left:3px;vertical-align:baseline}
+.logo small{font:600 15px/1 "Instrument Sans",sans-serif;color:var(--muted);letter-spacing:0;margin-right:2px}
+.logo span{display:inline-block;width:10px;height:10px;border-radius:3px;background:#2BE38A;margin-left:3px;vertical-align:baseline}
 .stepcount{font-size:14px;color:var(--muted)}
 .render{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px 18px 18px;margin-bottom:20px}
 .render p{margin:0 0 10px;font-size:14px;color:var(--muted)}
@@ -89,7 +90,7 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 <body>
 <div class="wrap">
   <header>
-    <div class="logo" aria-label="Rendelab">rendelab<span aria-hidden="true"></span></div>
+    <div class="logo" aria-label="Agência Rendelab"><small>agência</small> rendelab<span aria-hidden="true"></span></div>
     <div class="stepcount" id="stepcount"></div>
   </header>
 
