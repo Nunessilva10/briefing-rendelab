@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefing do Aplicativo</title>
+<meta name="description" content="Conte pra gente sobre o seu negócio. Leva uns 10 minutos.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F6; --surface:#FFFFFF; --ink:#1B2433; --muted:#5B6577;
+  --line:#D5DCE6; --cobalt:#3355FF; --cobalt-soft:#E3E8FF; --amber:#FFB21E;
+  --danger:#C62828; --radius-lg:22px; --radius-sm:12px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0F1522; --surface:#182133; --ink:#EEF2F8; --muted:#A4AEC2; --line:#2C3850; --cobalt:#7C93FF; --cobalt-soft:#22305A; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Instrument Sans",system-ui,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 120px}
+
+/* topo + barra de render */
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.logo{font:800 22px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.logo span{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--amber);margin-left:3px;vertical-align:baseline}
+.stepcount{font-size:14px;color:var(--muted)}
+.render{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px 18px 18px;margin-bottom:20px}
+.render p{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.render strong{font:700 30px/1 "Bricolage Grotesque",sans-serif;color:var(--ink);margin-right:6px;font-variant-numeric:tabular-nums}
+.bar{height:12px;border-radius:99px;background:var(--bg);overflow:hidden;position:relative}
+.fill{height:100%;width:0;border-radius:99px;background:repeating-linear-gradient(-45deg,var(--amber) 0 10px,#FFC54F 10px 20px);background-size:28px 28px;transition:width .5s cubic-bezier(.2,.8,.2,1);animation:scan 1.2s linear infinite}
+@keyframes scan{to{background-position:28px 0}}
+@media (prefers-reduced-motion: reduce){.fill{animation:none;transition:none}}
+
+/* intro */
+.intro h1{font:800 clamp(34px,9vw,52px)/1.02 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:8px 0 14px}
+.intro p{color:var(--muted);margin:0 0 12px;max-width:52ch}
+
+/* etapas */
+.step{display:none}
+.step.on{display:block}
+.step h2{font:700 28px/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.step > p.help{color:var(--muted);margin:0 0 22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px 18px;margin-bottom:14px}
+.field{margin-bottom:20px}
+.field:last-child{margin-bottom:0}
+label.q,.q{display:block;font-weight:600;margin-bottom:8px}
+.q small{display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:2px}
+input[type=text],input[type=email],input[type=tel],input[type=url],textarea,select{
+  width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid transparent;border-radius:var(--radius-sm);padding:12px 14px;outline:none;transition:border-color .15s}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--cobalt);background:var(--surface)}
+.req{color:var(--cobalt)}
+.err input,.err textarea{border-color:var(--danger)}
+.errmsg{display:none;color:var(--danger);font-size:14px;margin-top:6px}
+.err .errmsg{display:block}
+
+/* opções como fichas */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:9px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);font-size:15px;transition:background .15s,border-color .15s,color .15s}
+.chips input:checked + span{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.chips input:focus-visible + span{outline:3px solid var(--amber);outline-offset:2px}
+.other{margin-top:10px}
+
+/* navegação */
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(to top,var(--bg) 70%,transparent);padding:20px 16px calc(16px + env(safe-area-inset-bottom))}
+nav.bottom .in{max-width:640px;margin:0 auto;display:flex;gap:10px}
+button{font:600 16px/1 "Instrument Sans",sans-serif;border-radius:99px;padding:16px 22px;cursor:pointer;border:0}
+.back{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.next{flex:1;background:var(--cobalt);color:#fff}
+.next:disabled{opacity:.6;cursor:wait}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+/* fim */
+.done{text-align:left}
+.done h2{font:800 40px/1.02 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:4px 0 12px}
+.done p{color:var(--muted)}
+.copybox{margin-top:16px}
+.copybox textarea{min-height:200px;font-size:14px}
+.copybtn{margin-top:10px;background:var(--cobalt);color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" aria-label="Rendelab">rendelab<span aria-hidden="true"></span></div>
+    <div class="stepcount" id="stepcount"></div>
+  </header>
+
+  <div class="render" id="render" aria-live="polite">
+    <p><strong id="pct">0%</strong>do seu aplicativo renderizado</p>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+  </div>
+
+  <form id="f" novalidate autocomplete="on">
+
+    <input type="hidden" name="Tipo de briefing" value="Aplicativo">
+    <section class="step on intro" data-title="Início">
+      <h1>Vamos desenhar o seu aplicativo.</h1>
+      <p>Essas perguntas ajudam a gente a entender como a sua distribuidora funciona hoje e o que o aplicativo precisa fazer, do pedido do cliente até a entrega.</p>
+      <p>Leva uns 15 minutos. Se não souber alguma coisa, pode pular. O que você escrever fica salvo neste aparelho até você enviar.</p>
+    </section>
+
+    <section class="step" data-title="Você e a empresa">
+      <h2>Você e a empresa</h2>
+      <p class="help">O básico pra gente saber com quem está falando.</p>
+      <div class="card"><div class="field" data-required><label class="q" for="nome">Seu nome <span class="req">*</span></label><input id="nome" name="Nome" type="text" placeholder=""><div class="errmsg">Preencha este campo.</div></div><div class="field" data-required><label class="q" for="empresa">Nome da empresa <span class="req">*</span></label><input id="empresa" name="Empresa" type="text"><div class="errmsg">Escreva o nome da empresa.</div></div><div class="field" data-required><label class="q" for="whats">WhatsApp <span class="req">*</span></label><input id="whats" name="WhatsApp" type="tel" inputmode="tel" placeholder="(81) 9 0000-0000"><div class="errmsg">Coloque um WhatsApp pra gente falar com você.</div></div><div class="field"><label class="q" for="email">E-mail</label><input id="email" name="E-mail" type="email"></div><div class="field"><label class="q" for="cidade">Cidade e bairro da distribuidora</label><input id="cidade" name="Cidade e bairro" type="text" placeholder=""></div></div>
+      <div class="card"><div class="field"><span class="q">O que você vende?<small>Marque tudo</small></span><div class="chips"><label><input type="checkbox" name="Produtos" value="Gás de cozinha (P13)"><span>Gás de cozinha (P13)</span></label><label><input type="checkbox" name="Produtos" value="Gás industrial (P20, P45)"><span>Gás industrial (P20, P45)</span></label><label><input type="checkbox" name="Produtos" value="Água mineral 20 L"><span>Água mineral 20 L</span></label><label><input type="checkbox" name="Produtos" value="Água em garrafa"><span>Água em garrafa</span></label><label><input type="checkbox" name="Produtos" value="Carvão"><span>Carvão</span></label><label><input type="checkbox" name="Produtos" value="Acessórios (registro, mangueira)"><span>Acessórios (registro, mangueira)</span></label></div></div><div class="field"><label class="q" for="marcas">Quais marcas trabalha?</label><input id="marcas" name="Marcas" type="text" placeholder="Ultragaz, Liquigás, Nacional Gás..."></div><div class="field"><span class="q">Há quanto tempo está no mercado?</span><div class="chips"><label><input type="radio" name="Tempo de mercado" value="Menos de 1 ano"><span>Menos de 1 ano</span></label><label><input type="radio" name="Tempo de mercado" value="1 a 3 anos"><span>1 a 3 anos</span></label><label><input type="radio" name="Tempo de mercado" value="3 a 10 anos"><span>3 a 10 anos</span></label><label><input type="radio" name="Tempo de mercado" value="Mais de 10 anos"><span>Mais de 10 anos</span></label></div></div><div class="field"><label class="q" for="dif">Por que o cliente compra de você e não do concorrente?</label><textarea id="dif" name="Diferenciais"></textarea></div></div>
+    </section>
+
+    <section class="step" data-title="Como funciona hoje">
+      <h2>Como funciona hoje</h2>
+      <p class="help">Pra o aplicativo se encaixar na rotina que você já tem.</p>
+      <div class="card"><div class="field"><span class="q">Quantos pedidos por dia, mais ou menos?</span><div class="chips"><label><input type="radio" name="Pedidos por dia" value="Até 20"><span>Até 20</span></label><label><input type="radio" name="Pedidos por dia" value="20 a 50"><span>20 a 50</span></label><label><input type="radio" name="Pedidos por dia" value="50 a 150"><span>50 a 150</span></label><label><input type="radio" name="Pedidos por dia" value="Mais de 150"><span>Mais de 150</span></label></div></div><div class="field"><span class="q">Como os pedidos chegam hoje?<small>Pode marcar mais de um</small></span><div class="chips"><label><input type="checkbox" name="Canais de pedido" value="Telefone"><span>Telefone</span></label><label><input type="checkbox" name="Canais de pedido" value="WhatsApp"><span>WhatsApp</span></label><label><input type="checkbox" name="Canais de pedido" value="Na loja"><span>Na loja</span></label><label><input type="checkbox" name="Canais de pedido" value="Aplicativo de terceiros"><span>Aplicativo de terceiros</span></label><label><input type="checkbox" name="Canais de pedido" value="Site"><span>Site</span></label></div></div><div class="field"><label class="q" for="horario">Dias e horário de atendimento</label><input id="horario" name="Horário de atendimento" type="text" placeholder=""></div><div class="field"><label class="q" for="area">Até onde vocês entregam?<small>Bairros, cidades ou raio em km</small></label><input id="area" name="Área de entrega" type="text" placeholder=""></div></div>
+      <div class="card"><div class="field"><span class="q">Quantos entregadores?</span><div class="chips"><label><input type="radio" name="Entregadores" value="1 a 2"><span>1 a 2</span></label><label><input type="radio" name="Entregadores" value="3 a 5"><span>3 a 5</span></label><label><input type="radio" name="Entregadores" value="6 a 10"><span>6 a 10</span></label><label><input type="radio" name="Entregadores" value="Mais de 10"><span>Mais de 10</span></label></div></div><div class="field"><span class="q">Eles entregam de</span><div class="chips"><label><input type="checkbox" name="Veículo de entrega" value="Moto"><span>Moto</span></label><label><input type="checkbox" name="Veículo de entrega" value="Carro"><span>Carro</span></label><label><input type="checkbox" name="Veículo de entrega" value="Bicicleta"><span>Bicicleta</span></label><label><input type="checkbox" name="Veículo de entrega" value="Caminhão"><span>Caminhão</span></label></div></div><div class="field"><span class="q">Os entregadores têm celular Android ou iPhone?</span><div class="chips"><label><input type="radio" name="Celular dos entregadores" value="Android"><span>Android</span></label><label><input type="radio" name="Celular dos entregadores" value="iPhone"><span>iPhone</span></label><label><input type="radio" name="Celular dos entregadores" value="Os dois"><span>Os dois</span></label><label><input type="radio" name="Celular dos entregadores" value="Não sei"><span>Não sei</span></label></div></div><div class="field"><label class="q" for="sistema">Usa algum sistema ou planilha pra pedidos, estoque e clientes?<small>Nome do sistema, se tiver</small></label><input id="sistema" name="Sistema atual" type="text" placeholder=""></div></div>
+      <div class="card"><div class="field"><label class="q" for="problemas">O que mais dá dor de cabeça hoje no atendimento e na entrega?<small>Ex.: telefone ocupado, cliente ligando pra saber onde está o pedido, erro de endereço</small></label><textarea id="problemas" name="Problemas de hoje"></textarea></div></div>
+    </section>
+
+    <section class="step" data-title="O aplicativo do cliente">
+      <h2>O aplicativo do cliente</h2>
+      <p class="help">O que o seu cliente vai conseguir fazer pelo celular.</p>
+      <div class="card"><div class="field"><label class="q" for="ref">Qual aplicativo você mandou como referência?<small>Nome ou link na loja de aplicativos</small></label><input id="ref" name="Aplicativo de referência" type="text" placeholder=""></div></div>
+      <div class="card"><div class="field"><label class="q" for="refgosta">O que você gostou nele, e o que mudaria?</label><textarea id="refgosta" name="O que gostou na referência"></textarea></div></div>
+      <div class="card"><div class="field"><span class="q">O cliente precisa conseguir</span><div class="chips"><label><input type="checkbox" name="Funções do cliente" value="Pedir em poucos toques"><span>Pedir em poucos toques</span></label><label><input type="checkbox" name="Funções do cliente" value="Repetir o último pedido"><span>Repetir o último pedido</span></label><label><input type="checkbox" name="Funções do cliente" value="Salvar endereços"><span>Salvar endereços</span></label><label><input type="checkbox" name="Funções do cliente" value="Agendar entrega"><span>Agendar entrega</span></label><label><input type="checkbox" name="Funções do cliente" value="Ver preços"><span>Ver preços</span></label><label><input type="checkbox" name="Funções do cliente" value="Ver o status do pedido"><span>Ver o status do pedido</span></label><label><input type="checkbox" name="Funções do cliente" value="Acompanhar o entregador no mapa"><span>Acompanhar o entregador no mapa</span></label><label><input type="checkbox" name="Funções do cliente" value="Avaliar a entrega"><span>Avaliar a entrega</span></label><label><input type="checkbox" name="Funções do cliente" value="Falar com a loja pelo app"><span>Falar com a loja pelo app</span></label><label><input type="checkbox" name="Funções do cliente" value="Programa de pontos ou cupom"><span>Programa de pontos ou cupom</span></label><label><input type="checkbox" name="Funções do cliente" value="Pedido recorrente (todo mês)"><span>Pedido recorrente (todo mês)</span></label></div></div><div class="other"><input name="Outras funções do cliente" type="text" placeholder="Outra coisa? Escreva aqui"></div></div>
+      <div class="card"><div class="field"><span class="q">Formas de pagamento</span><div class="chips"><label><input type="checkbox" name="Pagamentos" value="Pix na hora pelo app"><span>Pix na hora pelo app</span></label><label><input type="checkbox" name="Pagamentos" value="Cartão pelo app"><span>Cartão pelo app</span></label><label><input type="checkbox" name="Pagamentos" value="Dinheiro na entrega"><span>Dinheiro na entrega</span></label><label><input type="checkbox" name="Pagamentos" value="Cartão na maquininha na entrega"><span>Cartão na maquininha na entrega</span></label><label><input type="checkbox" name="Pagamentos" value="Fiado ou conta de empresa"><span>Fiado ou conta de empresa</span></label></div></div><div class="field"><span class="q">Precisa pedir troco e a troca do botijão vazio?</span><div class="chips"><label><input type="radio" name="Troco e vasilhame" value="Sim"><span>Sim</span></label><label><input type="radio" name="Troco e vasilhame" value="Não"><span>Não</span></label><label><input type="radio" name="Troco e vasilhame" value="Explico melhor nas observações"><span>Explico melhor nas observações</span></label></div></div><div class="field"><span class="q">O preço muda por bairro ou distância?</span><div class="chips"><label><input type="radio" name="Preço por região" value="Sim"><span>Sim</span></label><label><input type="radio" name="Preço por região" value="Não"><span>Não</span></label><label><input type="radio" name="Preço por região" value="Às vezes"><span>Às vezes</span></label></div></div></div>
+    </section>
+
+    <section class="step" data-title="Avisos e rastreamento">
+      <h2>Avisos e rastreamento</h2>
+      <p class="help">As notificações e o acompanhamento do entregador.</p>
+      <div class="card"><div class="field"><span class="q">Em quais momentos o cliente deve receber aviso no celular?</span><div class="chips"><label><input type="checkbox" name="Notificações do pedido" value="Pedido recebido"><span>Pedido recebido</span></label><label><input type="checkbox" name="Notificações do pedido" value="Pedido aceito"><span>Pedido aceito</span></label><label><input type="checkbox" name="Notificações do pedido" value="Saiu para entrega"><span>Saiu para entrega</span></label><label><input type="checkbox" name="Notificações do pedido" value="Entregador chegando"><span>Entregador chegando</span></label><label><input type="checkbox" name="Notificações do pedido" value="Entregue"><span>Entregue</span></label></div></div><div class="field"><span class="q">Quer mandar promoções por notificação?</span><div class="chips"><label><input type="radio" name="Notificações de promoção" value="Sim"><span>Sim</span></label><label><input type="radio" name="Notificações de promoção" value="Não"><span>Não</span></label><label><input type="radio" name="Notificações de promoção" value="Talvez"><span>Talvez</span></label></div></div></div>
+      <div class="card"><div class="field"><span class="q">Rastrear o entregador no mapa é</span><div class="chips"><label><input type="radio" name="Importância do rastreamento" value="Essencial desde o início"><span>Essencial desde o início</span></label><label><input type="radio" name="Importância do rastreamento" value="Importante, pode vir depois"><span>Importante, pode vir depois</span></label><label><input type="radio" name="Importância do rastreamento" value="Não precisa"><span>Não precisa</span></label></div></div><div class="field"><span class="q">Os entregadores topam usar um app próprio no celular durante a entrega?<small>É ele que manda a localização pro mapa do cliente</small></span><div class="chips"><label><input type="radio" name="Entregador usa app" value="Sim"><span>Sim</span></label><label><input type="radio" name="Entregador usa app" value="Não sei"><span>Não sei</span></label><label><input type="radio" name="Entregador usa app" value="Precisa ser bem simples"><span>Precisa ser bem simples</span></label></div></div><div class="field"><span class="q">No app do entregador, o que ele precisa ver?</span><div class="chips"><label><input type="checkbox" name="Funções do entregador" value="Lista de pedidos do dia"><span>Lista de pedidos do dia</span></label><label><input type="checkbox" name="Funções do entregador" value="Endereço com rota no mapa"><span>Endereço com rota no mapa</span></label><label><input type="checkbox" name="Funções do entregador" value="Botão saiu e entregue"><span>Botão saiu e entregue</span></label><label><input type="checkbox" name="Funções do entregador" value="Valor a cobrar e troco"><span>Valor a cobrar e troco</span></label><label><input type="checkbox" name="Funções do entregador" value="Fotos ou assinatura da entrega"><span>Fotos ou assinatura da entrega</span></label></div></div></div>
+    </section>
+
+    <section class="step" data-title="Painel da loja">
+      <h2>Painel da loja</h2>
+      <p class="help">A tela onde você e a equipe controlam tudo.</p>
+      <div class="card"><div class="field"><span class="q">No painel, você precisa</span><div class="chips"><label><input type="checkbox" name="Funções do painel" value="Ver pedidos chegando em tempo real"><span>Ver pedidos chegando em tempo real</span></label><label><input type="checkbox" name="Funções do painel" value="Aceitar ou recusar pedido"><span>Aceitar ou recusar pedido</span></label><label><input type="checkbox" name="Funções do painel" value="Escolher o entregador"><span>Escolher o entregador</span></label><label><input type="checkbox" name="Funções do painel" value="Ver entregadores no mapa"><span>Ver entregadores no mapa</span></label><label><input type="checkbox" name="Funções do painel" value="Mudar preços e produtos"><span>Mudar preços e produtos</span></label><label><input type="checkbox" name="Funções do painel" value="Controlar estoque"><span>Controlar estoque</span></label><label><input type="checkbox" name="Funções do painel" value="Relatório de vendas"><span>Relatório de vendas</span></label><label><input type="checkbox" name="Funções do painel" value="Lista de clientes"><span>Lista de clientes</span></label><label><input type="checkbox" name="Funções do painel" value="Mandar promoções"><span>Mandar promoções</span></label></div></div><div class="field"><span class="q">Quem vai usar o painel?</span><div class="chips"><label><input type="radio" name="Quem usa o painel" value="Só eu"><span>Só eu</span></label><label><input type="radio" name="Quem usa o painel" value="Eu e atendente"><span>Eu e atendente</span></label><label><input type="radio" name="Quem usa o painel" value="Várias pessoas"><span>Várias pessoas</span></label></div></div><div class="field"><span class="q">Onde vai usar?</span><div class="chips"><label><input type="checkbox" name="Onde usa o painel" value="Computador"><span>Computador</span></label><label><input type="checkbox" name="Onde usa o painel" value="Celular"><span>Celular</span></label><label><input type="checkbox" name="Onde usa o painel" value="Os dois"><span>Os dois</span></label></div></div></div>
+    </section>
+
+    <section class="step" data-title="Marca e presença">
+      <h2>Marca e presença</h2>
+      <p class="help">O que já existe pra gente aproveitar.</p>
+      <div class="card"><div class="field"><label class="q" for="insta">Instagram</label><input id="insta" name="Instagram" type="text" placeholder="@suaempresa"></div><div class="field"><span class="q">Já tem site?</span><div class="chips"><label><input type="radio" name="Já tem site" value="Sim"><span>Sim</span></label><label><input type="radio" name="Já tem site" value="Não"><span>Não</span></label></div></div><div class="field"><label class="q" for="siteatual">Endereço do site, se tiver</label><input id="siteatual" name="Site atual" type="text" placeholder=""></div><div class="field"><span class="q">Tem perfil no Google Maps?</span><div class="chips"><label><input type="radio" name="Google Meu Negócio" value="Sim"><span>Sim</span></label><label><input type="radio" name="Google Meu Negócio" value="Não"><span>Não</span></label><label><input type="radio" name="Google Meu Negócio" value="Não sei"><span>Não sei</span></label></div></div></div>
+      <div class="card"><div class="field"><span class="q">Sobre a marca, você já tem</span><div class="chips"><label><input type="checkbox" name="Material de marca" value="Logo"><span>Logo</span></label><label><input type="checkbox" name="Material de marca" value="Cores definidas"><span>Cores definidas</span></label><label><input type="checkbox" name="Material de marca" value="Fotos dos produtos"><span>Fotos dos produtos</span></label><label><input type="checkbox" name="Material de marca" value="Nada ainda"><span>Nada ainda</span></label></div></div><div class="field"><span class="q">Já tem conta de desenvolvedor no Google Play ou na Apple?<small>Se não tiver, a gente ajuda a criar</small></span><div class="chips"><label><input type="checkbox" name="Conta nas lojas" value="Google Play"><span>Google Play</span></label><label><input type="checkbox" name="Conta nas lojas" value="Apple"><span>Apple</span></label><label><input type="checkbox" name="Conta nas lojas" value="Nenhuma"><span>Nenhuma</span></label><label><input type="checkbox" name="Conta nas lojas" value="Não sei"><span>Não sei</span></label></div></div></div>
+      <div class="card"><div class="field"><span class="q">Atendimento no WhatsApp: o que gostaria que funcionasse sozinho?</span><div class="chips"><label><input type="checkbox" name="Automações desejadas" value="Pedido pelo WhatsApp sem atendente"><span>Pedido pelo WhatsApp sem atendente</span></label><label><input type="checkbox" name="Automações desejadas" value="Resposta fora do horário"><span>Resposta fora do horário</span></label><label><input type="checkbox" name="Automações desejadas" value="Lembrete pra quem compra todo mês"><span>Lembrete pra quem compra todo mês</span></label><label><input type="checkbox" name="Automações desejadas" value="Aviso de status do pedido"><span>Aviso de status do pedido</span></label><label><input type="checkbox" name="Automações desejadas" value="Promoções pra clientes antigos"><span>Promoções pra clientes antigos</span></label></div></div></div>
+    </section>
+
+    <section class="step" data-title="Pra fechar">
+      <h2>Pra fechar</h2>
+      <p class="help">Prioridades e prazo, pra montar uma proposta por etapas.</p>
+      <div class="card"><div class="field"><span class="q">O aplicativo precisa funcionar em</span><div class="chips"><label><input type="radio" name="Plataformas" value="Android"><span>Android</span></label><label><input type="radio" name="Plataformas" value="iPhone"><span>iPhone</span></label><label><input type="radio" name="Plataformas" value="Os dois"><span>Os dois</span></label></div></div><div class="field"><span class="q">Também tem interesse em</span><div class="chips"><label><input type="checkbox" name="Outros interesses" value="Site"><span>Site</span></label><label><input type="checkbox" name="Outros interesses" value="Cuidar das redes sociais"><span>Cuidar das redes sociais</span></label><label><input type="checkbox" name="Outros interesses" value="Anúncios pagos"><span>Anúncios pagos</span></label><label><input type="checkbox" name="Outros interesses" value="Automação do WhatsApp"><span>Automação do WhatsApp</span></label><label><input type="checkbox" name="Outros interesses" value="Identidade visual e logo"><span>Identidade visual e logo</span></label></div></div><div class="field"><span class="q">Pra quando você precisa da primeira versão?</span><div class="chips"><label><input type="radio" name="Prazo" value="O quanto antes"><span>O quanto antes</span></label><label><input type="radio" name="Prazo" value="Em até 2 meses"><span>Em até 2 meses</span></label><label><input type="radio" name="Prazo" value="Em até 4 meses"><span>Em até 4 meses</span></label><label><input type="radio" name="Prazo" value="Sem pressa"><span>Sem pressa</span></label></div></div><div class="field"><span class="q">Quanto pensa em investir no aplicativo?<small>Ajuda a gente a montar etapas que caibam no seu momento</small></span><div class="chips"><label><input type="radio" name="Investimento no app" value="Até R$ 3 mil"><span>Até R$ 3 mil</span></label><label><input type="radio" name="Investimento no app" value="R$ 3 a 8 mil"><span>R$ 3 a 8 mil</span></label><label><input type="radio" name="Investimento no app" value="R$ 8 a 15 mil"><span>R$ 8 a 15 mil</span></label><label><input type="radio" name="Investimento no app" value="Mais de R$ 15 mil"><span>Mais de R$ 15 mil</span></label><label><input type="radio" name="Investimento no app" value="Prefiro ver a proposta"><span>Prefiro ver a proposta</span></label></div></div><div class="field"><label class="q" for="obs">Mais alguma coisa que a gente precisa saber?</label><textarea id="obs" name="Observações"></textarea></div></div>
+    </section>
+
+    <!-- Fim -->
+    <section class="step done" id="done" data-title="Enviado">
+      <h2 id="donetitle">Briefing enviado.</h2>
+      <p id="donetext">Recebemos tudo. A gente vai analisar as suas respostas e volta pelo WhatsApp com os próximos passos.</p>
+      <div class="copybox" id="copybox" hidden>
+        <p>Toque em copiar e cole as respostas na conversa com a gente no WhatsApp.</p>
+        <textarea id="copytext" readonly></textarea>
+        <button type="button" class="copybtn" id="copybtn">Copiar respostas</button>
+      </div>
+    </section>
+  </form>
+</div>
+
+<nav class="bottom" id="nav">
+  <div class="in">
+    <button type="button" class="back" id="back" hidden>Voltar</button>
+    <button type="button" class="next" id="next">Começar</button>
+  </div>
+</nav>
+
+<script>
+// Cole aqui o link do App da Web do Google Apps Script (termina em /exec)
+const ENDPOINT = "";
+
+const DRAFT_KEY = "rendelab-briefing-app";
+const form = document.getElementById("f");
+const steps = [...document.querySelectorAll(".step")];
+const last = steps.length - 2;            // última etapa de perguntas
+const doneIdx = steps.length - 1;
+const nextBtn = document.getElementById("next");
+const backBtn = document.getElementById("back");
+let cur = 0;
+
+function show(i){
+  steps.forEach((s,k)=>s.classList.toggle("on",k===i));
+  cur = i;
+  const pct = i===doneIdx ? 100 : Math.round(i/(last+1)*100);
+  document.getElementById("fill").style.width = pct+"%";
+  document.getElementById("pct").textContent = pct+"%";
+  document.getElementById("stepcount").textContent = (i>0 && i<=last) ? `Etapa ${i} de ${last}` : "";
+  backBtn.hidden = i===0 || i===doneIdx;
+  nextBtn.textContent = i===0 ? "Começar" : i===last ? "Enviar briefing" : "Continuar";
+  document.getElementById("nav").hidden = i===doneIdx;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function validate(i){
+  let ok = true, first = null;
+  steps[i].querySelectorAll("[data-required]").forEach(f=>{
+    const inp = f.querySelector("input,textarea");
+    const bad = !inp.value.trim();
+    f.classList.toggle("err",bad);
+    if(bad){ ok=false; first = first || inp; }
+  });
+  if(first) first.focus();
+  return ok;
+}
+
+function collect(){
+  const data = {};
+  const fd = new FormData(form);
+  for(const [k,v] of fd.entries()){
+    if(!String(v).trim()) continue;
+    data[k] = data[k] ? data[k]+", "+v : v;
+  }
+  return data;
+}
+
+function asText(data){
+  return "Briefing Rendelab\n\n" + Object.entries(data).map(([k,v])=>`${k}: ${v}`).join("\n");
+}
+
+// rascunho salvo no aparelho
+function saveDraft(){ try{ localStorage.setItem(DRAFT_KEY, JSON.stringify([...new FormData(form).entries()])); }catch(e){} }
+function loadDraft(){
+  try{
+    const raw = localStorage.getItem(DRAFT_KEY); if(!raw) return;
+    JSON.parse(raw).forEach(([k,v])=>{
+      form.querySelectorAll(`[name="${CSS.escape(k)}"]`).forEach(el=>{
+        if(el.type==="checkbox"||el.type==="radio"){ if(el.value===v) el.checked=true; }
+        else el.value = v;
+      });
+    });
+  }catch(e){}
+}
+form.addEventListener("input", saveDraft);
+form.addEventListener("change", saveDraft);
+form.addEventListener("input", e=>{ const f=e.target.closest("[data-required]"); if(f&&e.target.value.trim()) f.classList.remove("err"); });
+
+async function send(){
+  const data = collect();
+  data["Enviado em"] = new Date().toLocaleString("pt-BR",{timeZone:"America/Recife"});
+  nextBtn.disabled = true; nextBtn.textContent = "Enviando...";
+  const nome = (data["Nome"]||"").split(" ")[0];
+  let sent = false;
+  if(ENDPOINT){
+    try{
+      await fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
+      sent = true;
+    }catch(e){ sent = false; }
+  }
+  if(sent){
+    document.getElementById("donetitle").textContent = nome ? `Valeu, ${nome}! Briefing enviado.` : "Briefing enviado.";
+    try{ localStorage.removeItem(DRAFT_KEY); }catch(e){}
+  }else{
+    document.getElementById("donetitle").textContent = "Quase lá.";
+    document.getElementById("donetext").textContent = "Não conseguimos enviar automaticamente agora. Suas respostas estão aqui embaixo.";
+    document.getElementById("copytext").value = asText(data);
+    document.getElementById("copybox").hidden = false;
+  }
+  nextBtn.disabled = false;
+  show(doneIdx);
+}
+
+nextBtn.addEventListener("click", ()=>{
+  if(cur>0 && !validate(cur)) return;
+  if(cur===last) return send();
+  show(cur+1);
+});
+backBtn.addEventListener("click", ()=>show(cur-1));
+document.getElementById("copybtn").addEventListener("click", async ()=>{
+  const t = document.getElementById("copytext");
+  try{ await navigator.clipboard.writeText(t.value); }catch(e){ t.select(); document.execCommand("copy"); }
+  document.getElementById("copybtn").textContent = "Copiado";
+});
+
+loadDraft();
+show(0);
+</script>
+</body>
+</html>

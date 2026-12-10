@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefing Rendelab</title>
+<meta name="description" content="Conte pra gente sobre o seu negócio. Leva uns 10 minutos.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F6; --surface:#FFFFFF; --ink:#1B2433; --muted:#5B6577;
+  --line:#D5DCE6; --cobalt:#3355FF; --cobalt-soft:#E3E8FF; --amber:#FFB21E;
+  --danger:#C62828; --radius-lg:22px; --radius-sm:12px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0F1522; --surface:#182133; --ink:#EEF2F8; --muted:#A4AEC2; --line:#2C3850; --cobalt:#7C93FF; --cobalt-soft:#22305A; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Instrument Sans",system-ui,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 120px}
+
+/* topo + barra de render */
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.logo{font:800 22px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.logo span{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--amber);margin-left:3px;vertical-align:baseline}
+.stepcount{font-size:14px;color:var(--muted)}
+.render{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px 18px 18px;margin-bottom:20px}
+.render p{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.render strong{font:700 30px/1 "Bricolage Grotesque",sans-serif;color:var(--ink);margin-right:6px;font-variant-numeric:tabular-nums}
+.bar{height:12px;border-radius:99px;background:var(--bg);overflow:hidden;position:relative}
+.fill{height:100%;width:0;border-radius:99px;background:repeating-linear-gradient(-45deg,var(--amber) 0 10px,#FFC54F 10px 20px);background-size:28px 28px;transition:width .5s cubic-bezier(.2,.8,.2,1);animation:scan 1.2s linear infinite}
+@keyframes scan{to{background-position:28px 0}}
+@media (prefers-reduced-motion: reduce){.fill{animation:none;transition:none}}
+
+/* intro */
+.intro h1{font:800 clamp(34px,9vw,52px)/1.02 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:8px 0 14px}
+.intro p{color:var(--muted);margin:0 0 12px;max-width:52ch}
+
+/* etapas */
+.step{display:none}
+.step.on{display:block}
+.step h2{font:700 28px/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.step > p.help{color:var(--muted);margin:0 0 22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px 18px;margin-bottom:14px}
+.field{margin-bottom:20px}
+.field:last-child{margin-bottom:0}
+label.q,.q{display:block;font-weight:600;margin-bottom:8px}
+.q small{display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:2px}
+input[type=text],input[type=email],input[type=tel],input[type=url],textarea,select{
+  width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid transparent;border-radius:var(--radius-sm);padding:12px 14px;outline:none;transition:border-color .15s}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--cobalt);background:var(--surface)}
+.req{color:var(--cobalt)}
+.err input,.err textarea{border-color:var(--danger)}
+.errmsg{display:none;color:var(--danger);font-size:14px;margin-top:6px}
+.err .errmsg{display:block}
+
+/* opções como fichas */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:9px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);font-size:15px;transition:background .15s,border-color .15s,color .15s}
+.chips input:checked + span{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.chips input:focus-visible + span{outline:3px solid var(--amber);outline-offset:2px}
+.other{margin-top:10px}
+
+/* navegação */
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(to top,var(--bg) 70%,transparent);padding:20px 16px calc(16px + env(safe-area-inset-bottom))}
+nav.bottom .in{max-width:640px;margin:0 auto;display:flex;gap:10px}
+button{font:600 16px/1 "Instrument Sans",sans-serif;border-radius:99px;padding:16px 22px;cursor:pointer;border:0}
+.back{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.next{flex:1;background:var(--cobalt);color:#fff}
+.next:disabled{opacity:.6;cursor:wait}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+/* fim */
+.done{text-align:left}
+.done h2{font:800 40px/1.02 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:4px 0 12px}
+.done p{color:var(--muted)}
+.copybox{margin-top:16px}
+.copybox textarea{min-height:200px;font-size:14px}
+.copybtn{margin-top:10px;background:var(--cobalt);color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" aria-label="Rendelab">rendelab<span aria-hidden="true"></span></div>
+    <div class="stepcount" id="stepcount"></div>
+  </header>
+
+  <div class="render" id="render" aria-live="polite">
+    <p><strong id="pct">0%</strong>do seu projeto renderizado</p>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+  </div>
+
+  <form id="f" novalidate autocomplete="on">
+
+    <input type="hidden" name="Tipo de briefing" value="Site e marketing">
+    <!-- 0 · Boas-vindas -->
+    <section class="step on intro" data-title="Início">
+      <h1>Vamos montar o seu projeto juntos.</h1>
+      <p>Essas perguntas ajudam a gente a entender o seu negócio antes de propor qualquer coisa: site, redes sociais, anúncios e atendimento no WhatsApp.</p>
+      <p>Leva uns 10 minutos. Responda do seu jeito, sem pressa. Se não souber alguma coisa, pode pular. O que você escrever fica salvo neste aparelho até você enviar.</p>
+    </section>
+
+    <!-- 1 · Você e a empresa -->
+    <section class="step" data-title="Você e a empresa">
+      <h2>Você e a empresa</h2>
+      <p class="help">O básico pra gente saber com quem está falando.</p>
+      <div class="card">
+        <div class="field" data-required><label class="q" for="nome">Seu nome <span class="req">*</span></label><input id="nome" name="Nome" type="text" autocomplete="name"><div class="errmsg">Escreva o seu nome.</div></div>
+        <div class="field" data-required><label class="q" for="empresa">Nome da empresa <span class="req">*</span></label><input id="empresa" name="Empresa" type="text" autocomplete="organization"><div class="errmsg">Escreva o nome da empresa.</div></div>
+        <div class="field" data-required><label class="q" for="whats">WhatsApp <span class="req">*</span></label><input id="whats" name="WhatsApp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(81) 9 0000-0000"><div class="errmsg">Coloque um WhatsApp pra gente falar com você.</div></div>
+        <div class="field"><label class="q" for="email">E-mail</label><input id="email" name="E-mail" type="email" autocomplete="email"></div>
+        <div class="field"><label class="q" for="cidade">Cidade e bairro da empresa</label><input id="cidade" name="Cidade e bairro" type="text"></div>
+      </div>
+      <div class="card">
+        <div class="field"><label class="q" for="ramo">O que a empresa faz?<small>Ex.: gráfica rápida, comunicação visual, distribuidora de gás e água</small></label><input id="ramo" name="Ramo" type="text"></div>
+        <div class="field"><span class="q">Há quanto tempo está no mercado?</span>
+          <div class="chips">
+            <label><input type="radio" name="Tempo de mercado" value="Menos de 1 ano"><span>Menos de 1 ano</span></label>
+            <label><input type="radio" name="Tempo de mercado" value="1 a 3 anos"><span>1 a 3 anos</span></label>
+            <label><input type="radio" name="Tempo de mercado" value="3 a 10 anos"><span>3 a 10 anos</span></label>
+            <label><input type="radio" name="Tempo de mercado" value="Mais de 10 anos"><span>Mais de 10 anos</span></label>
+          </div></div>
+        <div class="field"><label class="q" for="produtos">Principais produtos ou serviços<small>Os que mais vendem e os que você mais quer vender</small></label><textarea id="produtos" name="Produtos e serviços"></textarea></div>
+        <div class="field"><label class="q" for="lucro">Qual dá mais lucro?</label><input id="lucro" name="Produto mais lucrativo" type="text"></div>
+        <div class="field"><label class="q" for="dif">Por que o cliente compra de você e não do concorrente?</label><textarea id="dif" name="Diferenciais"></textarea></div>
+      </div>
+    </section>
+
+    <!-- 2 · Clientes -->
+    <section class="step" data-title="Seus clientes">
+      <h2>Seus clientes</h2>
+      <p class="help">Quem compra de você e como essas pessoas chegam até a empresa.</p>
+      <div class="card">
+        <div class="field"><span class="q">Você vende mais para</span>
+          <div class="chips">
+            <label><input type="radio" name="Vende para" value="Empresas"><span>Empresas</span></label>
+            <label><input type="radio" name="Vende para" value="Pessoas"><span>Pessoas</span></label>
+            <label><input type="radio" name="Vende para" value="Os dois"><span>Os dois</span></label>
+          </div></div>
+        <div class="field"><label class="q" for="perfil">Como é o seu cliente típico?<small>Quem é, o que faz, o que costuma pedir</small></label><textarea id="perfil" name="Cliente típico"></textarea></div>
+        <div class="field"><label class="q" for="area">Até onde você atende ou entrega?</label><input id="area" name="Área de atendimento" type="text" placeholder="Bairros, cidades, todo o Brasil..."></div>
+        <div class="field"><span class="q">Como os clientes chegam até você hoje?<small>Pode marcar mais de um</small></span>
+          <div class="chips">
+            <label><input type="checkbox" name="Origem dos clientes" value="Indicação"><span>Indicação</span></label>
+            <label><input type="checkbox" name="Origem dos clientes" value="Instagram"><span>Instagram</span></label>
+            <label><input type="checkbox" name="Origem dos clientes" value="Google"><span>Google</span></label>
+            <label><input type="checkbox" name="Origem dos clientes" value="WhatsApp"><span>WhatsApp</span></label>
+            <label><input type="checkbox" name="Origem dos clientes" value="Passam na frente da loja"><span>Passam na frente da loja</span></label>
+            <label><input type="checkbox" name="Origem dos clientes" value="Anúncios"><span>Anúncios</span></label>
+          </div></div>
+        <div class="field"><label class="q" for="conc">Quem são os seus principais concorrentes?<small>Nome ou @ de quem você olha</small></label><textarea id="conc" name="Concorrentes"></textarea></div>
+      </div>
+    </section>
+
+    <!-- 3 · Onde você aparece hoje -->
+    <section class="step" data-title="Onde você aparece hoje">
+      <h2>Onde você aparece hoje</h2>
+      <p class="help">Pode colar os links. A gente vai olhar tudo com calma.</p>
+      <div class="card">
+        <div class="field"><label class="q" for="insta">Instagram</label><input id="insta" name="Instagram" type="text" placeholder="@suaempresa"></div>
+        <div class="field"><label class="q" for="face">Facebook</label><input id="face" name="Facebook" type="text"></div>
+        <div class="field"><label class="q" for="outras">Outras redes<small>TikTok, YouTube, LinkedIn...</small></label><input id="outras" name="Outras redes" type="text"></div>
+        <div class="field"><span class="q">Tem perfil no Google Maps (Google Meu Negócio)?</span>
+          <div class="chips">
+            <label><input type="radio" name="Google Meu Negócio" value="Sim"><span>Sim</span></label>
+            <label><input type="radio" name="Google Meu Negócio" value="Não"><span>Não</span></label>
+            <label><input type="radio" name="Google Meu Negócio" value="Não sei"><span>Não sei</span></label>
+          </div></div>
+      </div>
+      <div class="card">
+        <div class="field"><span class="q">Quem cuida das redes hoje?</span>
+          <div class="chips">
+            <label><input type="radio" name="Quem cuida das redes" value="Eu mesmo"><span>Eu mesmo</span></label>
+            <label><input type="radio" name="Quem cuida das redes" value="Alguém da equipe"><span>Alguém da equipe</span></label>
+            <label><input type="radio" name="Quem cuida das redes" value="Agência ou freelancer"><span>Agência ou freelancer</span></label>
+            <label><input type="radio" name="Quem cuida das redes" value="Ninguém"><span>Ninguém</span></label>
+          </div></div>
+        <div class="field"><span class="q">Com que frequência posta?</span>
+          <div class="chips">
+            <label><input type="radio" name="Frequência de posts" value="Quase todo dia"><span>Quase todo dia</span></label>
+            <label><input type="radio" name="Frequência de posts" value="Algumas vezes por semana"><span>Algumas vezes por semana</span></label>
+            <label><input type="radio" name="Frequência de posts" value="De vez em quando"><span>De vez em quando</span></label>
+            <label><input type="radio" name="Frequência de posts" value="Parado"><span>Parado</span></label>
+          </div></div>
+        <div class="field"><label class="q" for="funciona">O que já deu certo nas redes, e o que não deu?</label><textarea id="funciona" name="O que funciona nas redes"></textarea></div>
+      </div>
+      <div class="card">
+        <div class="field"><span class="q">Sobre a marca, você já tem</span>
+          <div class="chips">
+            <label><input type="checkbox" name="Material de marca" value="Logo"><span>Logo</span></label>
+            <label><input type="checkbox" name="Material de marca" value="Cores e fontes definidas"><span>Cores e fontes definidas</span></label>
+            <label><input type="checkbox" name="Material de marca" value="Fotos dos produtos"><span>Fotos dos produtos</span></label>
+            <label><input type="checkbox" name="Material de marca" value="Fotos da loja e equipe"><span>Fotos da loja e equipe</span></label>
+            <label><input type="checkbox" name="Material de marca" value="Vídeos"><span>Vídeos</span></label>
+            <label><input type="checkbox" name="Material de marca" value="Nada ainda"><span>Nada ainda</span></label>
+          </div></div>
+      </div>
+    </section>
+
+    <!-- 4 · Site -->
+    <section class="step" data-title="O seu site">
+      <h2>O seu site</h2>
+      <p class="help">O que o site precisa fazer pelo seu negócio.</p>
+      <div class="card">
+        <div class="field"><span class="q">Já tem site?</span>
+          <div class="chips">
+            <label><input type="radio" name="Já tem site" value="Sim"><span>Sim</span></label>
+            <label><input type="radio" name="Já tem site" value="Tinha, saiu do ar"><span>Tinha, saiu do ar</span></label>
+            <label><input type="radio" name="Já tem site" value="Não"><span>Não</span></label>
+          </div></div>
+        <div class="field"><label class="q" for="siteatual">Endereço do site ou domínio, se tiver</label><input id="siteatual" name="Site ou domínio atual" type="text" placeholder="www.suaempresa.com.br"></div>
+        <div class="field"><span class="q">O que o site precisa fazer?<small>Marque tudo que fizer sentido</small></span>
+          <div class="chips">
+            <label><input type="checkbox" name="Objetivos do site" value="Receber pedidos de orçamento"><span>Receber pedidos de orçamento</span></label>
+            <label><input type="checkbox" name="Objetivos do site" value="Levar o cliente pro WhatsApp"><span>Levar o cliente pro WhatsApp</span></label>
+            <label><input type="checkbox" name="Objetivos do site" value="Mostrar catálogo de produtos"><span>Mostrar catálogo de produtos</span></label>
+            <label><input type="checkbox" name="Objetivos do site" value="Mostrar trabalhos já feitos"><span>Mostrar trabalhos já feitos</span></label>
+            <label><input type="checkbox" name="Objetivos do site" value="Vender online"><span>Vender online</span></label>
+            <label><input type="checkbox" name="Objetivos do site" value="Aparecer no Google"><span>Aparecer no Google</span></label>
+            <label><input type="checkbox" name="Objetivos do site" value="Passar mais confiança"><span>Passar mais confiança</span></label>
+          </div></div>
+        <div class="field"><span class="q">Funções que você gostaria de ter</span>
+          <div class="chips">
+            <label><input type="checkbox" name="Funções do site" value="Formulário de orçamento"><span>Formulário de orçamento</span></label>
+            <label><input type="checkbox" name="Funções do site" value="Cliente enviar arquivo da arte"><span>Cliente enviar arquivo da arte</span></label>
+            <label><input type="checkbox" name="Funções do site" value="Catálogo com preços"><span>Catálogo com preços</span></label>
+            <label><input type="checkbox" name="Funções do site" value="Calculadora de preço"><span>Calculadora de preço</span></label>
+            <label><input type="checkbox" name="Funções do site" value="Loja com pagamento"><span>Loja com pagamento</span></label>
+            <label><input type="checkbox" name="Funções do site" value="Galeria de trabalhos"><span>Galeria de trabalhos</span></label>
+            <label><input type="checkbox" name="Funções do site" value="Mapa e horário"><span>Mapa e horário</span></label>
+            <label><input type="checkbox" name="Funções do site" value="Blog"><span>Blog</span></label>
+          </div>
+          <div class="other"><input name="Outras funções do site" type="text" placeholder="Outra coisa? Escreva aqui"></div></div>
+      </div>
+      <div class="card">
+        <div class="field"><label class="q" for="refs">Sites que você acha bonitos<small>Pode ser de qualquer área. Cole os links e diga o que gostou</small></label><textarea id="refs" name="Sites de referência"></textarea></div>
+        <div class="field"><label class="q" for="estilo">Como você quer que a empresa pareça?<small>Ex.: moderna, tradicional, colorida, séria, divertida</small></label><input id="estilo" name="Estilo desejado" type="text"></div>
+        <div class="field"><label class="q" for="naoquer">Tem algo que você não quer de jeito nenhum?</label><input id="naoquer" name="O que não quer" type="text"></div>
+      </div>
+    </section>
+
+    <!-- 5 · Anúncios -->
+    <section class="step" data-title="Anúncios pagos">
+      <h2>Anúncios pagos</h2>
+      <p class="help">Anúncios no Instagram, Facebook e Google, pra trazer clientes novos.</p>
+      <div class="card">
+        <div class="field"><span class="q">Já fez anúncio pago?</span>
+          <div class="chips">
+            <label><input type="radio" name="Já anunciou" value="Sim, faço hoje"><span>Sim, faço hoje</span></label>
+            <label><input type="radio" name="Já anunciou" value="Já fiz, parei"><span>Já fiz, parei</span></label>
+            <label><input type="radio" name="Já anunciou" value="Nunca fiz"><span>Nunca fiz</span></label>
+          </div></div>
+        <div class="field"><span class="q">Onde?</span>
+          <div class="chips">
+            <label><input type="checkbox" name="Onde anunciou" value="Instagram e Facebook"><span>Instagram e Facebook</span></label>
+            <label><input type="checkbox" name="Onde anunciou" value="Google"><span>Google</span></label>
+            <label><input type="checkbox" name="Onde anunciou" value="Botão impulsionar"><span>Botão impulsionar</span></label>
+            <label><input type="checkbox" name="Onde anunciou" value="Outro"><span>Outro</span></label>
+          </div></div>
+        <div class="field"><label class="q" for="result">Como foi o resultado?</label><textarea id="result" name="Resultado dos anúncios"></textarea></div>
+        <div class="field"><span class="q">Quanto pensa em investir por mês em anúncios?<small>Só o valor que vai pro Instagram ou Google, sem contar o nosso serviço</small></span>
+          <div class="chips">
+            <label><input type="radio" name="Verba mensal de anúncios" value="Até R$ 300"><span>Até R$ 300</span></label>
+            <label><input type="radio" name="Verba mensal de anúncios" value="R$ 300 a 800"><span>R$ 300 a 800</span></label>
+            <label><input type="radio" name="Verba mensal de anúncios" value="R$ 800 a 2.000"><span>R$ 800 a 2.000</span></label>
+            <label><input type="radio" name="Verba mensal de anúncios" value="Mais de R$ 2.000"><span>Mais de R$ 2.000</span></label>
+            <label><input type="radio" name="Verba mensal de anúncios" value="Não sei ainda"><span>Não sei ainda</span></label>
+          </div></div>
+        <div class="field"><span class="q">O que você mais quer com os anúncios?</span>
+          <div class="chips">
+            <label><input type="checkbox" name="Objetivo dos anúncios" value="Mais mensagens no WhatsApp"><span>Mais mensagens no WhatsApp</span></label>
+            <label><input type="checkbox" name="Objetivo dos anúncios" value="Mais gente na loja"><span>Mais gente na loja</span></label>
+            <label><input type="checkbox" name="Objetivo dos anúncios" value="Vendas no site"><span>Vendas no site</span></label>
+            <label><input type="checkbox" name="Objetivo dos anúncios" value="Mais seguidores"><span>Mais seguidores</span></label>
+            <label><input type="checkbox" name="Objetivo dos anúncios" value="Clientes empresas"><span>Clientes empresas</span></label>
+          </div></div>
+      </div>
+    </section>
+
+    <!-- 6 · WhatsApp -->
+    <section class="step" data-title="Atendimento no WhatsApp">
+      <h2>Atendimento no WhatsApp</h2>
+      <p class="help">Pra entender o que dá pra deixar automático e ganhar tempo.</p>
+      <div class="card">
+        <div class="field"><span class="q">Usa WhatsApp Business?</span>
+          <div class="chips">
+            <label><input type="radio" name="WhatsApp Business" value="Sim"><span>Sim</span></label>
+            <label><input type="radio" name="WhatsApp Business" value="Não, uso o normal"><span>Não, uso o normal</span></label>
+            <label><input type="radio" name="WhatsApp Business" value="Não sei"><span>Não sei</span></label>
+          </div></div>
+        <div class="field"><span class="q">Quantas conversas chegam por dia, mais ou menos?</span>
+          <div class="chips">
+            <label><input type="radio" name="Conversas por dia" value="Até 10"><span>Até 10</span></label>
+            <label><input type="radio" name="Conversas por dia" value="10 a 30"><span>10 a 30</span></label>
+            <label><input type="radio" name="Conversas por dia" value="30 a 100"><span>30 a 100</span></label>
+            <label><input type="radio" name="Conversas por dia" value="Mais de 100"><span>Mais de 100</span></label>
+          </div></div>
+        <div class="field"><label class="q" for="quemresp">Quem responde e em que horário?</label><input id="quemresp" name="Quem responde e horário" type="text"></div>
+        <div class="field"><label class="q" for="perguntas">Quais perguntas você responde toda hora?<small>Ex.: preço, prazo, formato do arquivo, endereço</small></label><textarea id="perguntas" name="Perguntas repetidas"></textarea></div>
+        <div class="field"><span class="q">O que você gostaria que funcionasse sozinho?</span>
+          <div class="chips">
+            <label><input type="checkbox" name="Automações desejadas" value="Resposta fora do horário"><span>Resposta fora do horário</span></label>
+            <label><input type="checkbox" name="Automações desejadas" value="Menu de atendimento"><span>Menu de atendimento</span></label>
+            <label><input type="checkbox" name="Automações desejadas" value="Enviar catálogo e preços"><span>Enviar catálogo e preços</span></label>
+            <label><input type="checkbox" name="Automações desejadas" value="Montar orçamento"><span>Montar orçamento</span></label>
+            <label><input type="checkbox" name="Automações desejadas" value="Avisar status do pedido"><span>Avisar status do pedido</span></label>
+            <label><input type="checkbox" name="Automações desejadas" value="Cobrar quem sumiu"><span>Cobrar quem sumiu</span></label>
+            <label><input type="checkbox" name="Automações desejadas" value="Pedir avaliação no Google"><span>Pedir avaliação no Google</span></label>
+          </div></div>
+        <div class="field"><label class="q" for="sistema">Usa algum sistema ou planilha pra pedidos e clientes?</label><input id="sistema" name="Sistema atual" type="text"></div>
+      </div>
+    </section>
+
+    <!-- 7 · Fechamento -->
+    <section class="step" data-title="Pra fechar">
+      <h2>Pra fechar</h2>
+      <p class="help">Prioridades e prazo, pra gente montar uma proposta que caiba no seu momento.</p>
+      <div class="card">
+        <div class="field"><span class="q">O que é mais urgente agora?</span>
+          <div class="chips">
+            <label><input type="radio" name="Prioridade" value="Site"><span>Site</span></label>
+            <label><input type="radio" name="Prioridade" value="Redes sociais"><span>Redes sociais</span></label>
+            <label><input type="radio" name="Prioridade" value="Anúncios"><span>Anúncios</span></label>
+            <label><input type="radio" name="Prioridade" value="Automação do WhatsApp"><span>Automação do WhatsApp</span></label>
+          </div></div>
+        <div class="field"><span class="q">Também tem interesse em</span>
+          <div class="chips">
+            <label><input type="checkbox" name="Outros interesses" value="Cuidar das redes sociais"><span>Cuidar das redes sociais</span></label>
+            <label><input type="checkbox" name="Outros interesses" value="Gestão de anúncios"><span>Gestão de anúncios</span></label>
+            <label><input type="checkbox" name="Outros interesses" value="Automação do WhatsApp"><span>Automação do WhatsApp</span></label>
+            <label><input type="checkbox" name="Outros interesses" value="Identidade visual e logo"><span>Identidade visual e logo</span></label>
+            <label><input type="checkbox" name="Outros interesses" value="Fotos e vídeos"><span>Fotos e vídeos</span></label>
+          </div></div>
+        <div class="field"><span class="q">Pra quando você precisa do site no ar?</span>
+          <div class="chips">
+            <label><input type="radio" name="Prazo" value="O quanto antes"><span>O quanto antes</span></label>
+            <label><input type="radio" name="Prazo" value="Em até 1 mês"><span>Em até 1 mês</span></label>
+            <label><input type="radio" name="Prazo" value="Em até 3 meses"><span>Em até 3 meses</span></label>
+            <label><input type="radio" name="Prazo" value="Sem pressa"><span>Sem pressa</span></label>
+          </div></div>
+        <div class="field"><label class="q" for="obs">Mais alguma coisa que a gente precisa saber?</label><textarea id="obs" name="Observações"></textarea></div>
+      </div>
+    </section>
+
+    <!-- Fim -->
+    <section class="step done" id="done" data-title="Enviado">
+      <h2 id="donetitle">Briefing enviado.</h2>
+      <p id="donetext">Recebemos tudo. A gente vai analisar as suas respostas e volta pelo WhatsApp com os próximos passos.</p>
+      <div class="copybox" id="copybox" hidden>
+        <p>Toque em copiar e cole as respostas na conversa com a gente no WhatsApp.</p>
+        <textarea id="copytext" readonly></textarea>
+        <button type="button" class="copybtn" id="copybtn">Copiar respostas</button>
+      </div>
+    </section>
+  </form>
+</div>
+
+<nav class="bottom" id="nav">
+  <div class="in">
+    <button type="button" class="back" id="back" hidden>Voltar</button>
+    <button type="button" class="next" id="next">Começar</button>
+  </div>
+</nav>
+
+<script>
+// Cole aqui o link do App da Web do Google Apps Script (termina em /exec)
+const ENDPOINT = "";
+
+const DRAFT_KEY = "rendelab-briefing";
+const form = document.getElementById("f");
+const steps = [...document.querySelectorAll(".step")];
+const last = steps.length - 2;            // última etapa de perguntas
+const doneIdx = steps.length - 1;
+const nextBtn = document.getElementById("next");
+const backBtn = document.getElementById("back");
+let cur = 0;
+
+function show(i){
+  steps.forEach((s,k)=>s.classList.toggle("on",k===i));
+  cur = i;
+  const pct = i===doneIdx ? 100 : Math.round(i/(last+1)*100);
+  document.getElementById("fill").style.width = pct+"%";
+  document.getElementById("pct").textContent = pct+"%";
+  document.getElementById("stepcount").textContent = (i>0 && i<=last) ? `Etapa ${i} de ${last}` : "";
+  backBtn.hidden = i===0 || i===doneIdx;
+  nextBtn.textContent = i===0 ? "Começar" : i===last ? "Enviar briefing" : "Continuar";
+  document.getElementById("nav").hidden = i===doneIdx;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function validate(i){
+  let ok = true, first = null;
+  steps[i].querySelectorAll("[data-required]").forEach(f=>{
+    const inp = f.querySelector("input,textarea");
+    const bad = !inp.value.trim();
+    f.classList.toggle("err",bad);
+    if(bad){ ok=false; first = first || inp; }
+  });
+  if(first) first.focus();
+  return ok;
+}
+
+function collect(){
+  const data = {};
+  const fd = new FormData(form);
+  for(const [k,v] of fd.entries()){
+    if(!String(v).trim()) continue;
+    data[k] = data[k] ? data[k]+", "+v : v;
+  }
+  return data;
+}
+
+function asText(data){
+  return "Briefing Rendelab\n\n" + Object.entries(data).map(([k,v])=>`${k}: ${v}`).join("\n");
+}
+
+// rascunho salvo no aparelho
+function saveDraft(){ try{ localStorage.setItem(DRAFT_KEY, JSON.stringify([...new FormData(form).entries()])); }catch(e){} }
+function loadDraft(){
+  try{
+    const raw = localStorage.getItem(DRAFT_KEY); if(!raw) return;
+    JSON.parse(raw).forEach(([k,v])=>{
+      form.querySelectorAll(`[name="${CSS.escape(k)}"]`).forEach(el=>{
+        if(el.type==="checkbox"||el.type==="radio"){ if(el.value===v) el.checked=true; }
+        else el.value = v;
+      });
+    });
+  }catch(e){}
+}
+form.addEventListener("input", saveDraft);
+form.addEventListener("change", saveDraft);
+form.addEventListener("input", e=>{ const f=e.target.closest("[data-required]"); if(f&&e.target.value.trim()) f.classList.remove("err"); });
+
+async function send(){
+  const data = collect();
+  data["Enviado em"] = new Date().toLocaleString("pt-BR",{timeZone:"America/Recife"});
+  nextBtn.disabled = true; nextBtn.textContent = "Enviando...";
+  const nome = (data["Nome"]||"").split(" ")[0];
+  let sent = false;
+  if(ENDPOINT){
+    try{
+      await fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
+      sent = true;
+    }catch(e){ sent = false; }
+  }
+  if(sent){
+    document.getElementById("donetitle").textContent = nome ? `Valeu, ${nome}! Briefing enviado.` : "Briefing enviado.";
+    try{ localStorage.removeItem(DRAFT_KEY); }catch(e){}
+  }else{
+    document.getElementById("donetitle").textContent = "Quase lá.";
+    document.getElementById("donetext").textContent = "Não conseguimos enviar automaticamente agora. Suas respostas estão aqui embaixo.";
+    document.getElementById("copytext").value = asText(data);
+    document.getElementById("copybox").hidden = false;
+  }
+  nextBtn.disabled = false;
+  show(doneIdx);
+}
+
+nextBtn.addEventListener("click", ()=>{
+  if(cur>0 && !validate(cur)) return;
+  if(cur===last) return send();
+  show(cur+1);
+});
+backBtn.addEventListener("click", ()=>show(cur-1));
+document.getElementById("copybtn").addEventListener("click", async ()=>{
+  const t = document.getElementById("copytext");
+  try{ await navigator.clipboard.writeText(t.value); }catch(e){ t.select(); document.execCommand("copy"); }
+  document.getElementById("copybtn").textContent = "Copiado";
+});
+
+loadDraft();
+show(0);
+</script>
+</body>
+</html>
