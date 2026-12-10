@@ -157,7 +157,7 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
             <label><input type="checkbox" name="Origem dos clientes" value="WhatsApp"><span>WhatsApp</span></label>
             <label><input type="checkbox" name="Origem dos clientes" value="Passam na frente da loja"><span>Passam na frente da loja</span></label>
             <label><input type="checkbox" name="Origem dos clientes" value="Anúncios"><span>Anúncios</span></label>
-          </div></div>
+          </div><div class="other"><input name="Origem dos clientes (outro)" type="text" placeholder="De outro lugar? Escreva aqui"></div></div>
         <div class="field"><label class="q" for="conc">Quem são os seus principais concorrentes?<small>Nome ou @ de quem você olha</small></label><textarea id="conc" name="Concorrentes" placeholder="Ex.: Gráfica X do centro, @graficay"></textarea></div>
       </div>
     </section>
@@ -202,8 +202,8 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
             <label><input type="checkbox" name="Material de marca" value="Fotos dos produtos"><span>Fotos dos produtos</span></label>
             <label><input type="checkbox" name="Material de marca" value="Fotos da loja e equipe"><span>Fotos da loja e equipe</span></label>
             <label><input type="checkbox" name="Material de marca" value="Vídeos"><span>Vídeos</span></label>
-            <label><input type="checkbox" name="Material de marca" value="Nada ainda"><span>Nada ainda</span></label>
-          </div></div>
+            <label><input type="checkbox" name="Material de marca" value="Nada ainda" data-only><span>Nada ainda</span></label>
+          </div><div class="other"><input name="Material de marca (outro)" type="text" placeholder="Tem mais algum? Ex.: manual da marca"></div></div>
       </div>
     </section>
 
@@ -228,7 +228,7 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
             <label><input type="checkbox" name="Objetivos do site" value="Vender online"><span>Vender online</span></label>
             <label><input type="checkbox" name="Objetivos do site" value="Aparecer no Google"><span>Aparecer no Google</span></label>
             <label><input type="checkbox" name="Objetivos do site" value="Passar mais confiança"><span>Passar mais confiança</span></label>
-          </div></div>
+          </div><div class="other"><input name="Objetivos do site (outro)" type="text" placeholder="Outro objetivo? Ex.: mostrar a equipe"></div></div>
         <div class="field"><span class="q">Funções que você gostaria de ter</span>
           <div class="chips">
             <label><input type="checkbox" name="Funções do site" value="Formulário de orçamento"><span>Formulário de orçamento</span></label>
@@ -243,8 +243,8 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
           <div class="other"><input name="Outras funções do site" type="text" placeholder="Outra coisa? Ex.: área do cliente, chat"></div></div>
       </div>
       <div class="card">
-        <div class="field"><label class="q" for="refs">Sites que você acha bonitos<small>Pode ser de qualquer área. Cole os links e diga o que gostou</small></label><textarea id="refs" name="Sites de referência" placeholder="Ex.: www.site.com.br, gostei das cores e das fotos grandes"></textarea></div>
-        <div class="field"><span class="q">Como você quer que a empresa pareça?<small>Pode marcar mais de um</small></span><div class="chips"><label><input type="checkbox" name="Estilo desejado" value="Moderna"><span>Moderna</span></label><label><input type="checkbox" name="Estilo desejado" value="Tradicional"><span>Tradicional</span></label><label><input type="checkbox" name="Estilo desejado" value="Colorida"><span>Colorida</span></label><label><input type="checkbox" name="Estilo desejado" value="Séria"><span>Séria</span></label><label><input type="checkbox" name="Estilo desejado" value="Divertida"><span>Divertida</span></label><label><input type="checkbox" name="Estilo desejado" value="Simples e limpa"><span>Simples e limpa</span></label><label><input type="checkbox" name="Estilo desejado" value="Sofisticada"><span>Sofisticada</span></label></div></div>
+        <div class="field"><label class="q" for="refs">Sites e perfis que você tem como referência<small>Pode ser de qualquer área, até de concorrente. Cole os links e diga o que gostou</small></label><textarea id="refs" name="Sites de referência" placeholder="Ex.: www.site.com.br, gostei das cores e das fotos grandes"></textarea></div>
+        <div class="field"><span class="q">Como você quer que a empresa pareça?<small>Pode marcar mais de um</small></span><div class="chips"><label><input type="checkbox" name="Estilo desejado" value="Moderna"><span>Moderna</span></label><label><input type="checkbox" name="Estilo desejado" value="Tradicional"><span>Tradicional</span></label><label><input type="checkbox" name="Estilo desejado" value="Colorida"><span>Colorida</span></label><label><input type="checkbox" name="Estilo desejado" value="Séria"><span>Séria</span></label><label><input type="checkbox" name="Estilo desejado" value="Divertida"><span>Divertida</span></label><label><input type="checkbox" name="Estilo desejado" value="Simples e limpa"><span>Simples e limpa</span></label><label><input type="checkbox" name="Estilo desejado" value="Sofisticada"><span>Sofisticada</span></label></div><div class="other"><input name="Estilo desejado (outro)" type="text" placeholder="Outro jeito? Ex.: igual à Gráfica X"></div></div>
         <div class="field"><label class="q" for="naoquer">Tem algo que você não quer de jeito nenhum?</label><input id="naoquer" name="O que não quer" type="text" placeholder="Ex.: fundo preto, muita informação"></div>
       </div>
     </section>
@@ -266,7 +266,7 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
             <label><input type="checkbox" name="Onde anunciou" value="Google"><span>Google</span></label>
             <label><input type="checkbox" name="Onde anunciou" value="Botão impulsionar"><span>Botão impulsionar</span></label>
             <label><input type="checkbox" name="Onde anunciou" value="Outro"><span>Outro</span></label>
-          </div></div>
+          </div><div class="other"><input name="Onde anunciou (outro)" type="text" placeholder="Onde mais? Ex.: rádio, carro de som"></div></div>
         <div class="field"><span class="q">Como foi o resultado?</span><div class="chips"><label><input type="radio" name="Resultado dos anúncios" value="Bom"><span>Bom</span></label><label><input type="radio" name="Resultado dos anúncios" value="Mais ou menos"><span>Mais ou menos</span></label><label><input type="radio" name="Resultado dos anúncios" value="Ruim"><span>Ruim</span></label><label><input type="radio" name="Resultado dos anúncios" value="Não sei medir"><span>Não sei medir</span></label></div><div class="other"><input name="Resultado (detalhe)" type="text" placeholder="Ex.: veio mensagem, pouca venda"></div></div>
         <div class="field"><span class="q">Quanto pensa em investir por mês em anúncios?<small>Só o valor que vai pro Instagram ou Google, sem contar o nosso serviço</small></span>
           <div class="chips">
@@ -283,7 +283,7 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
             <label><input type="checkbox" name="Objetivo dos anúncios" value="Vendas no site"><span>Vendas no site</span></label>
             <label><input type="checkbox" name="Objetivo dos anúncios" value="Mais seguidores"><span>Mais seguidores</span></label>
             <label><input type="checkbox" name="Objetivo dos anúncios" value="Clientes empresas"><span>Clientes empresas</span></label>
-          </div></div>
+          </div><div class="other"><input name="Objetivo dos anúncios (outro)" type="text" placeholder="Outro objetivo? Escreva aqui"></div></div>
       </div>
     </section>
 
@@ -316,7 +316,7 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
             <label><input type="checkbox" name="Automações desejadas" value="Avisar status do pedido"><span>Avisar status do pedido</span></label>
             <label><input type="checkbox" name="Automações desejadas" value="Cobrar quem sumiu"><span>Cobrar quem sumiu</span></label>
             <label><input type="checkbox" name="Automações desejadas" value="Pedir avaliação no Google"><span>Pedir avaliação no Google</span></label>
-          </div></div>
+          </div><div class="other"><input name="Automações desejadas (outro)" type="text" placeholder="Outra ideia? Ex.: avisar quando o pedido ficar pronto"></div></div>
         <div class="field"><span class="q">Onde você anota pedidos e clientes?</span><div class="chips"><label><input type="radio" name="Sistema atual" value="Em lugar nenhum"><span>Em lugar nenhum</span></label><label><input type="radio" name="Sistema atual" value="Caderno"><span>Caderno</span></label><label><input type="radio" name="Sistema atual" value="No próprio WhatsApp"><span>No próprio WhatsApp</span></label><label><input type="radio" name="Sistema atual" value="Planilha"><span>Planilha</span></label><label><input type="radio" name="Sistema atual" value="Sistema de gestão"><span>Sistema de gestão</span></label></div><div class="other"><input name="Nome do sistema" type="text" placeholder="Se usa sistema, qual? Ex.: Bling, Tiny"></div></div>
       </div>
     </section>
@@ -331,16 +331,16 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
             <label><input type="radio" name="Prioridade" value="Site"><span>Site</span></label>
             <label><input type="radio" name="Prioridade" value="Redes sociais"><span>Redes sociais</span></label>
             <label><input type="radio" name="Prioridade" value="Anúncios"><span>Anúncios</span></label>
-            <label><input type="radio" name="Prioridade" value="Automação do WhatsApp"><span>Automação do WhatsApp</span></label>
-          </div></div>
+            <label><input type="radio" name="Prioridade" value="Automação do WhatsApp"><span>Automação do WhatsApp</span></label><label><input type="radio" name="Prioridade" value="Google Meu Negócio"><span>Google Meu Negócio</span></label>
+          </div><div class="other"><input name="Prioridade (outro)" type="text" placeholder="Outra prioridade? Escreva aqui"></div></div>
         <div class="field"><span class="q">Também tem interesse em</span>
           <div class="chips">
             <label><input type="checkbox" name="Outros interesses" value="Cuidar das redes sociais"><span>Cuidar das redes sociais</span></label>
             <label><input type="checkbox" name="Outros interesses" value="Gestão de anúncios"><span>Gestão de anúncios</span></label>
             <label><input type="checkbox" name="Outros interesses" value="Automação do WhatsApp"><span>Automação do WhatsApp</span></label>
             <label><input type="checkbox" name="Outros interesses" value="Identidade visual e logo"><span>Identidade visual e logo</span></label>
-            <label><input type="checkbox" name="Outros interesses" value="Fotos e vídeos"><span>Fotos e vídeos</span></label>
-          </div></div>
+            <label><input type="checkbox" name="Outros interesses" value="Google Meu Negócio"><span>Google Meu Negócio</span></label><label><input type="checkbox" name="Outros interesses" value="Produção de conteúdo (reels, fotos, vídeos)"><span>Produção de conteúdo (reels, fotos, vídeos)</span></label><label><input type="checkbox" name="Outros interesses" value="Site"><span>Site</span></label>
+          </div><div class="other"><input name="Outros interesses (outro)" type="text" placeholder="Outra coisa? Ex.: cartão de visita digital"></div></div>
         <div class="field"><span class="q">Pra quando você precisa do site no ar?</span>
           <div class="chips">
             <label><input type="radio" name="Prazo" value="O quanto antes"><span>O quanto antes</span></label>
@@ -480,6 +480,22 @@ document.getElementById("copybtn").addEventListener("click", async ()=>{
 });
 
 loadDraft();
+// "Nada ainda" / "Nunca fiz" desmarcam o resto; perguntas de anúncio somem se nunca anunciou
+form.addEventListener("change", e=>{
+  const t=e.target; if(t.type!=="checkbox") return;
+  const grp=[...form.querySelectorAll(`input[name="${CSS.escape(t.name)}"]`)];
+  if(t.checked && t.dataset.only!==undefined) grp.forEach(x=>{ if(x!==t) x.checked=false; });
+  else if(t.checked) grp.forEach(x=>{ if(x.dataset.only!==undefined) x.checked=false; });
+});
+function syncAds(){
+  const nunca=form.querySelector('input[name="Já anunciou"][value="Nunca fiz"]');
+  if(!nunca) return;
+  ["Onde anunciou","Resultado dos anúncios"].forEach(n=>{
+    const el=form.querySelector(`input[name="${n}"]`); if(el) el.closest(".field").hidden=nunca.checked;
+  });
+}
+form.addEventListener("change", syncAds);
+syncAds();
 // Link personalizado: ?nome=Eudes abre com "Oi, Eudes!" e o nome preenchido
 try{
   const nomeLink = (new URLSearchParams(location.search).get("nome")||"").trim().slice(0,40);
