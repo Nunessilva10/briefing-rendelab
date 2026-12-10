@@ -68,6 +68,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--cobalt);background:va
 .chips input:checked + span{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
 .chips input:focus-visible + span{outline:3px solid var(--amber);outline-offset:2px}
 .other{margin-top:10px}
+::placeholder{color:var(--muted);opacity:.65}
 
 /* navegação */
 nav.bottom{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(to top,var(--bg) 70%,transparent);padding:20px 16px calc(16px + env(safe-area-inset-bottom))}
@@ -114,14 +115,14 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
       <h2>Você e a empresa</h2>
       <p class="help">O básico pra gente saber com quem está falando.</p>
       <div class="card">
-        <div class="field" data-required><label class="q" for="nome">Seu nome <span class="req">*</span></label><input id="nome" name="Nome" type="text" autocomplete="name"><div class="errmsg">Escreva o seu nome.</div></div>
-        <div class="field" data-required><label class="q" for="empresa">Nome da empresa <span class="req">*</span></label><input id="empresa" name="Empresa" type="text" autocomplete="organization"><div class="errmsg">Escreva o nome da empresa.</div></div>
+        <div class="field" data-required><label class="q" for="nome">Seu nome <span class="req">*</span></label><input id="nome" name="Nome" type="text" autocomplete="name" placeholder="Ex.: João da Silva"><div class="errmsg">Escreva o seu nome.</div></div>
+        <div class="field" data-required><label class="q" for="empresa">Nome da empresa <span class="req">*</span></label><input id="empresa" name="Empresa" type="text" autocomplete="organization" placeholder="Ex.: Gráfica Rápida Janga"><div class="errmsg">Escreva o nome da empresa.</div></div>
         <div class="field" data-required><label class="q" for="whats">WhatsApp <span class="req">*</span></label><input id="whats" name="WhatsApp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(81) 9 0000-0000"><div class="errmsg">Coloque um WhatsApp pra gente falar com você.</div></div>
         <div class="field"><label class="q" for="email">E-mail</label><input id="email" name="E-mail" type="email" autocomplete="email"></div>
-        <div class="field"><label class="q" for="cidade">Cidade e bairro da empresa</label><input id="cidade" name="Cidade e bairro" type="text"></div>
+        <div class="field"><label class="q" for="cidade">Cidade e bairro da empresa</label><input id="cidade" name="Cidade e bairro" type="text" placeholder="Ex.: Paulista, Janga"></div>
       </div>
       <div class="card">
-        <div class="field"><label class="q" for="ramo">O que a empresa faz?<small>Ex.: gráfica rápida, comunicação visual, distribuidora de gás e água</small></label><input id="ramo" name="Ramo" type="text"></div>
+        <div class="field"><span class="q">O que a empresa faz?<small>Pode marcar mais de um</small></span><div class="chips"><label><input type="checkbox" name="Ramo" value="Gráfica rápida"><span>Gráfica rápida</span></label><label><input type="checkbox" name="Ramo" value="Comunicação visual"><span>Comunicação visual</span></label><label><input type="checkbox" name="Ramo" value="Brindes personalizados"><span>Brindes personalizados</span></label><label><input type="checkbox" name="Ramo" value="Sublimação e camisas"><span>Sublimação e camisas</span></label><label><input type="checkbox" name="Ramo" value="Papelaria"><span>Papelaria</span></label><label><input type="checkbox" name="Ramo" value="Loja ou comércio"><span>Loja ou comércio</span></label><label><input type="checkbox" name="Ramo" value="Serviços"><span>Serviços</span></label></div><div class="other"><input name="Ramo (outro)" type="text" placeholder="Outro? Escreva aqui"></div></div>
         <div class="field"><span class="q">Há quanto tempo está no mercado?</span>
           <div class="chips">
             <label><input type="radio" name="Tempo de mercado" value="Menos de 1 ano"><span>Menos de 1 ano</span></label>
@@ -129,9 +130,9 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
             <label><input type="radio" name="Tempo de mercado" value="3 a 10 anos"><span>3 a 10 anos</span></label>
             <label><input type="radio" name="Tempo de mercado" value="Mais de 10 anos"><span>Mais de 10 anos</span></label>
           </div></div>
-        <div class="field"><label class="q" for="produtos">Principais produtos ou serviços<small>Os que mais vendem e os que você mais quer vender</small></label><textarea id="produtos" name="Produtos e serviços"></textarea></div>
-        <div class="field"><label class="q" for="lucro">Qual dá mais lucro?</label><input id="lucro" name="Produto mais lucrativo" type="text"></div>
-        <div class="field"><label class="q" for="dif">Por que o cliente compra de você e não do concorrente?</label><textarea id="dif" name="Diferenciais"></textarea></div>
+        <div class="field"><span class="q">Principais produtos ou serviços<small>Marque os que você faz</small></span><div class="chips"><label><input type="checkbox" name="Produtos e serviços" value="Cartão de visita"><span>Cartão de visita</span></label><label><input type="checkbox" name="Produtos e serviços" value="Panfleto e flyer"><span>Panfleto e flyer</span></label><label><input type="checkbox" name="Produtos e serviços" value="Banner e lona"><span>Banner e lona</span></label><label><input type="checkbox" name="Produtos e serviços" value="Adesivo"><span>Adesivo</span></label><label><input type="checkbox" name="Produtos e serviços" value="Fachada e letreiro"><span>Fachada e letreiro</span></label><label><input type="checkbox" name="Produtos e serviços" value="Plotagem"><span>Plotagem</span></label><label><input type="checkbox" name="Produtos e serviços" value="Camisa e uniforme"><span>Camisa e uniforme</span></label><label><input type="checkbox" name="Produtos e serviços" value="Convite"><span>Convite</span></label><label><input type="checkbox" name="Produtos e serviços" value="Cardápio"><span>Cardápio</span></label><label><input type="checkbox" name="Produtos e serviços" value="Calendário"><span>Calendário</span></label><label><input type="checkbox" name="Produtos e serviços" value="Etiqueta e rótulo"><span>Etiqueta e rótulo</span></label><label><input type="checkbox" name="Produtos e serviços" value="Brindes"><span>Brindes</span></label><label><input type="checkbox" name="Produtos e serviços" value="Criação de arte"><span>Criação de arte</span></label></div><div class="other"><input name="Outros produtos" type="text" placeholder="Outros? Ex.: carimbo, crachá"></div></div>
+        <div class="field"><label class="q" for="lucro">Qual dá mais lucro?</label><input id="lucro" name="Produto mais lucrativo" type="text" placeholder="Ex.: banner e fachada"></div>
+        <div class="field"><span class="q">Por que o cliente compra de você?<small>Pode marcar mais de um</small></span><div class="chips"><label><input type="checkbox" name="Diferenciais" value="Preço"><span>Preço</span></label><label><input type="checkbox" name="Diferenciais" value="Entrega rápida"><span>Entrega rápida</span></label><label><input type="checkbox" name="Diferenciais" value="Qualidade"><span>Qualidade</span></label><label><input type="checkbox" name="Diferenciais" value="Atendimento"><span>Atendimento</span></label><label><input type="checkbox" name="Diferenciais" value="Faz a arte"><span>Faz a arte</span></label><label><input type="checkbox" name="Diferenciais" value="Entrega em casa"><span>Entrega em casa</span></label><label><input type="checkbox" name="Diferenciais" value="Variedade"><span>Variedade</span></label><label><input type="checkbox" name="Diferenciais" value="Confiança de anos"><span>Confiança de anos</span></label></div><div class="other"><input name="Diferenciais (outro)" type="text" placeholder="Outro motivo? Escreva aqui"></div></div>
       </div>
     </section>
 
@@ -146,8 +147,8 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
             <label><input type="radio" name="Vende para" value="Pessoas"><span>Pessoas</span></label>
             <label><input type="radio" name="Vende para" value="Os dois"><span>Os dois</span></label>
           </div></div>
-        <div class="field"><label class="q" for="perfil">Como é o seu cliente típico?<small>Quem é, o que faz, o que costuma pedir</small></label><textarea id="perfil" name="Cliente típico"></textarea></div>
-        <div class="field"><label class="q" for="area">Até onde você atende ou entrega?</label><input id="area" name="Área de atendimento" type="text" placeholder="Bairros, cidades, todo o Brasil..."></div>
+        <div class="field"><span class="q">Quem mais compra de você?<small>Pode marcar mais de um</small></span><div class="chips"><label><input type="checkbox" name="Cliente típico" value="Comércio do bairro"><span>Comércio do bairro</span></label><label><input type="checkbox" name="Cliente típico" value="Empresas"><span>Empresas</span></label><label><input type="checkbox" name="Cliente típico" value="Igrejas"><span>Igrejas</span></label><label><input type="checkbox" name="Cliente típico" value="Escolas"><span>Escolas</span></label><label><input type="checkbox" name="Cliente típico" value="Festas e eventos"><span>Festas e eventos</span></label><label><input type="checkbox" name="Cliente típico" value="Campanhas políticas"><span>Campanhas políticas</span></label><label><input type="checkbox" name="Cliente típico" value="Profissionais liberais"><span>Profissionais liberais</span></label><label><input type="checkbox" name="Cliente típico" value="Pessoas físicas"><span>Pessoas físicas</span></label></div><div class="other"><input name="Cliente típico (detalhe)" type="text" placeholder="Mais algum? Ex.: salões de beleza"></div></div>
+        <div class="field"><span class="q">Até onde você atende ou entrega?</span><div class="chips"><label><input type="radio" name="Área de atendimento" value="Só o bairro"><span>Só o bairro</span></label><label><input type="radio" name="Área de atendimento" value="Cidade toda"><span>Cidade toda</span></label><label><input type="radio" name="Área de atendimento" value="Região metropolitana"><span>Região metropolitana</span></label><label><input type="radio" name="Área de atendimento" value="Todo o estado"><span>Todo o estado</span></label><label><input type="radio" name="Área de atendimento" value="Todo o Brasil"><span>Todo o Brasil</span></label></div></div>
         <div class="field"><span class="q">Como os clientes chegam até você hoje?<small>Pode marcar mais de um</small></span>
           <div class="chips">
             <label><input type="checkbox" name="Origem dos clientes" value="Indicação"><span>Indicação</span></label>
@@ -157,7 +158,7 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
             <label><input type="checkbox" name="Origem dos clientes" value="Passam na frente da loja"><span>Passam na frente da loja</span></label>
             <label><input type="checkbox" name="Origem dos clientes" value="Anúncios"><span>Anúncios</span></label>
           </div></div>
-        <div class="field"><label class="q" for="conc">Quem são os seus principais concorrentes?<small>Nome ou @ de quem você olha</small></label><textarea id="conc" name="Concorrentes"></textarea></div>
+        <div class="field"><label class="q" for="conc">Quem são os seus principais concorrentes?<small>Nome ou @ de quem você olha</small></label><textarea id="conc" name="Concorrentes" placeholder="Ex.: Gráfica X do centro, @graficay"></textarea></div>
       </div>
     </section>
 
@@ -166,9 +167,9 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
       <h2>Onde você aparece hoje</h2>
       <p class="help">Pode colar os links. A gente vai olhar tudo com calma.</p>
       <div class="card">
-        <div class="field"><label class="q" for="insta">Instagram</label><input id="insta" name="Instagram" type="text" placeholder="@suaempresa"></div>
-        <div class="field"><label class="q" for="face">Facebook</label><input id="face" name="Facebook" type="text"></div>
-        <div class="field"><label class="q" for="outras">Outras redes<small>TikTok, YouTube, LinkedIn...</small></label><input id="outras" name="Outras redes" type="text"></div>
+        <div class="field"><label class="q" for="insta">Instagram</label><input id="insta" name="Instagram" type="text" placeholder="Ex.: @suaempresa"></div>
+        <div class="field"><label class="q" for="face">Facebook</label><input id="face" name="Facebook" type="text" placeholder="Nome da página ou link (se tiver)"></div>
+        <div class="field"><label class="q" for="outras">Outras redes<small>TikTok, YouTube, LinkedIn...</small></label><input id="outras" name="Outras redes" type="text" placeholder="Ex.: TikTok @suaempresa"></div>
         <div class="field"><span class="q">Tem perfil no Google Maps (Google Meu Negócio)?</span>
           <div class="chips">
             <label><input type="radio" name="Google Meu Negócio" value="Sim"><span>Sim</span></label>
@@ -191,7 +192,7 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
             <label><input type="radio" name="Frequência de posts" value="De vez em quando"><span>De vez em quando</span></label>
             <label><input type="radio" name="Frequência de posts" value="Parado"><span>Parado</span></label>
           </div></div>
-        <div class="field"><label class="q" for="funciona">O que já deu certo nas redes, e o que não deu?</label><textarea id="funciona" name="O que funciona nas redes"></textarea></div>
+        <div class="field"><span class="q">O que dá mais resultado nas redes?<small>Pode marcar mais de um</small></span><div class="chips"><label><input type="checkbox" name="O que funciona nas redes" value="Fotos dos trabalhos"><span>Fotos dos trabalhos</span></label><label><input type="checkbox" name="O que funciona nas redes" value="Vídeos e reels"><span>Vídeos e reels</span></label><label><input type="checkbox" name="O que funciona nas redes" value="Promoções"><span>Promoções</span></label><label><input type="checkbox" name="O que funciona nas redes" value="Stories"><span>Stories</span></label><label><input type="checkbox" name="O que funciona nas redes" value="Antes e depois"><span>Antes e depois</span></label><label><input type="checkbox" name="O que funciona nas redes" value="Ainda não sei"><span>Ainda não sei</span></label></div><div class="other"><input name="O que não funciona" type="text" placeholder="Algo que não deu certo? Escreva aqui"></div></div>
       </div>
       <div class="card">
         <div class="field"><span class="q">Sobre a marca, você já tem</span>
@@ -239,12 +240,12 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
             <label><input type="checkbox" name="Funções do site" value="Mapa e horário"><span>Mapa e horário</span></label>
             <label><input type="checkbox" name="Funções do site" value="Blog"><span>Blog</span></label>
           </div>
-          <div class="other"><input name="Outras funções do site" type="text" placeholder="Outra coisa? Escreva aqui"></div></div>
+          <div class="other"><input name="Outras funções do site" type="text" placeholder="Outra coisa? Ex.: área do cliente, chat"></div></div>
       </div>
       <div class="card">
-        <div class="field"><label class="q" for="refs">Sites que você acha bonitos<small>Pode ser de qualquer área. Cole os links e diga o que gostou</small></label><textarea id="refs" name="Sites de referência"></textarea></div>
-        <div class="field"><label class="q" for="estilo">Como você quer que a empresa pareça?<small>Ex.: moderna, tradicional, colorida, séria, divertida</small></label><input id="estilo" name="Estilo desejado" type="text"></div>
-        <div class="field"><label class="q" for="naoquer">Tem algo que você não quer de jeito nenhum?</label><input id="naoquer" name="O que não quer" type="text"></div>
+        <div class="field"><label class="q" for="refs">Sites que você acha bonitos<small>Pode ser de qualquer área. Cole os links e diga o que gostou</small></label><textarea id="refs" name="Sites de referência" placeholder="Ex.: www.site.com.br, gostei das cores e das fotos grandes"></textarea></div>
+        <div class="field"><span class="q">Como você quer que a empresa pareça?<small>Pode marcar mais de um</small></span><div class="chips"><label><input type="checkbox" name="Estilo desejado" value="Moderna"><span>Moderna</span></label><label><input type="checkbox" name="Estilo desejado" value="Tradicional"><span>Tradicional</span></label><label><input type="checkbox" name="Estilo desejado" value="Colorida"><span>Colorida</span></label><label><input type="checkbox" name="Estilo desejado" value="Séria"><span>Séria</span></label><label><input type="checkbox" name="Estilo desejado" value="Divertida"><span>Divertida</span></label><label><input type="checkbox" name="Estilo desejado" value="Simples e limpa"><span>Simples e limpa</span></label><label><input type="checkbox" name="Estilo desejado" value="Sofisticada"><span>Sofisticada</span></label></div></div>
+        <div class="field"><label class="q" for="naoquer">Tem algo que você não quer de jeito nenhum?</label><input id="naoquer" name="O que não quer" type="text" placeholder="Ex.: fundo preto, muita informação"></div>
       </div>
     </section>
 
@@ -266,7 +267,7 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
             <label><input type="checkbox" name="Onde anunciou" value="Botão impulsionar"><span>Botão impulsionar</span></label>
             <label><input type="checkbox" name="Onde anunciou" value="Outro"><span>Outro</span></label>
           </div></div>
-        <div class="field"><label class="q" for="result">Como foi o resultado?</label><textarea id="result" name="Resultado dos anúncios"></textarea></div>
+        <div class="field"><span class="q">Como foi o resultado?</span><div class="chips"><label><input type="radio" name="Resultado dos anúncios" value="Bom"><span>Bom</span></label><label><input type="radio" name="Resultado dos anúncios" value="Mais ou menos"><span>Mais ou menos</span></label><label><input type="radio" name="Resultado dos anúncios" value="Ruim"><span>Ruim</span></label><label><input type="radio" name="Resultado dos anúncios" value="Não sei medir"><span>Não sei medir</span></label></div><div class="other"><input name="Resultado (detalhe)" type="text" placeholder="Ex.: veio mensagem, pouca venda"></div></div>
         <div class="field"><span class="q">Quanto pensa em investir por mês em anúncios?<small>Só o valor que vai pro Instagram ou Google, sem contar o nosso serviço</small></span>
           <div class="chips">
             <label><input type="radio" name="Verba mensal de anúncios" value="Até R$ 300"><span>Até R$ 300</span></label>
@@ -274,7 +275,7 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
             <label><input type="radio" name="Verba mensal de anúncios" value="R$ 800 a 2.000"><span>R$ 800 a 2.000</span></label>
             <label><input type="radio" name="Verba mensal de anúncios" value="Mais de R$ 2.000"><span>Mais de R$ 2.000</span></label>
             <label><input type="radio" name="Verba mensal de anúncios" value="Não sei ainda"><span>Não sei ainda</span></label>
-          </div></div>
+          </div><div class="other"><input name="Verba mensal (outro valor)" type="text" placeholder="Outro valor? Ex.: R$ 150 por mês"></div></div>
         <div class="field"><span class="q">O que você mais quer com os anúncios?</span>
           <div class="chips">
             <label><input type="checkbox" name="Objetivo dos anúncios" value="Mais mensagens no WhatsApp"><span>Mais mensagens no WhatsApp</span></label>
@@ -304,8 +305,8 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
             <label><input type="radio" name="Conversas por dia" value="30 a 100"><span>30 a 100</span></label>
             <label><input type="radio" name="Conversas por dia" value="Mais de 100"><span>Mais de 100</span></label>
           </div></div>
-        <div class="field"><label class="q" for="quemresp">Quem responde e em que horário?</label><input id="quemresp" name="Quem responde e horário" type="text"></div>
-        <div class="field"><label class="q" for="perguntas">Quais perguntas você responde toda hora?<small>Ex.: preço, prazo, formato do arquivo, endereço</small></label><textarea id="perguntas" name="Perguntas repetidas"></textarea></div>
+        <div class="field"><span class="q">Quem responde o WhatsApp?</span><div class="chips"><label><input type="radio" name="Quem responde" value="Eu mesmo"><span>Eu mesmo</span></label><label><input type="radio" name="Quem responde" value="Um atendente"><span>Um atendente</span></label><label><input type="radio" name="Quem responde" value="Várias pessoas da equipe"><span>Várias pessoas da equipe</span></label></div><div class="other"><input name="Horário de atendimento" type="text" placeholder="Horário? Ex.: seg a sex, 8h às 18h"></div></div>
+        <div class="field"><span class="q">Quais perguntas chegam toda hora?<small>Pode marcar mais de um</small></span><div class="chips"><label><input type="checkbox" name="Perguntas repetidas" value="Preço"><span>Preço</span></label><label><input type="checkbox" name="Perguntas repetidas" value="Prazo de entrega"><span>Prazo de entrega</span></label><label><input type="checkbox" name="Perguntas repetidas" value="Formato do arquivo"><span>Formato do arquivo</span></label><label><input type="checkbox" name="Perguntas repetidas" value="Se faz a arte"><span>Se faz a arte</span></label><label><input type="checkbox" name="Perguntas repetidas" value="Endereço e horário"><span>Endereço e horário</span></label><label><input type="checkbox" name="Perguntas repetidas" value="Formas de pagamento"><span>Formas de pagamento</span></label><label><input type="checkbox" name="Perguntas repetidas" value="Se entrega"><span>Se entrega</span></label></div><div class="other"><input name="Perguntas repetidas (outras)" type="text" placeholder="Outra pergunta comum? Escreva aqui"></div></div>
         <div class="field"><span class="q">O que você gostaria que funcionasse sozinho?</span>
           <div class="chips">
             <label><input type="checkbox" name="Automações desejadas" value="Resposta fora do horário"><span>Resposta fora do horário</span></label>
@@ -316,7 +317,7 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
             <label><input type="checkbox" name="Automações desejadas" value="Cobrar quem sumiu"><span>Cobrar quem sumiu</span></label>
             <label><input type="checkbox" name="Automações desejadas" value="Pedir avaliação no Google"><span>Pedir avaliação no Google</span></label>
           </div></div>
-        <div class="field"><label class="q" for="sistema">Usa algum sistema ou planilha pra pedidos e clientes?</label><input id="sistema" name="Sistema atual" type="text"></div>
+        <div class="field"><span class="q">Onde você anota pedidos e clientes?</span><div class="chips"><label><input type="radio" name="Sistema atual" value="Em lugar nenhum"><span>Em lugar nenhum</span></label><label><input type="radio" name="Sistema atual" value="Caderno"><span>Caderno</span></label><label><input type="radio" name="Sistema atual" value="No próprio WhatsApp"><span>No próprio WhatsApp</span></label><label><input type="radio" name="Sistema atual" value="Planilha"><span>Planilha</span></label><label><input type="radio" name="Sistema atual" value="Sistema de gestão"><span>Sistema de gestão</span></label></div><div class="other"><input name="Nome do sistema" type="text" placeholder="Se usa sistema, qual? Ex.: Bling, Tiny"></div></div>
       </div>
     </section>
 
@@ -347,7 +348,7 @@ button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
             <label><input type="radio" name="Prazo" value="Em até 3 meses"><span>Em até 3 meses</span></label>
             <label><input type="radio" name="Prazo" value="Sem pressa"><span>Sem pressa</span></label>
           </div></div>
-        <div class="field"><label class="q" for="obs">Mais alguma coisa que a gente precisa saber?</label><textarea id="obs" name="Observações"></textarea></div>
+        <div class="field"><label class="q" for="obs">Mais alguma coisa que a gente precisa saber?</label><textarea id="obs" name="Observações" placeholder="Qualquer coisa que ajude a gente a entender o seu negócio"></textarea></div>
       </div>
     </section>
 
@@ -448,8 +449,9 @@ async function send(){
   let sent = false;
   if(ENDPOINT){
     try{
-      await fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
-      sent = true;
+      const r = await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
+      const j = await r.json();
+      sent = !!(j && j.ok);
     }catch(e){ sent = false; }
   }
   if(sent){
